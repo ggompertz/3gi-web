@@ -63,6 +63,9 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,34px);font-weight:900;
 .gate-card-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .gate-card-era{font-family:'Syne',sans-serif;font-size:32px;font-weight:900;line-height:1;margin-bottom:4px}
 .gate-card-name{font-size:12px;color:var(--muted)}
+.gate-card-score{font-size:13px;font-weight:700;margin-top:10px}
+.gate-score-note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 4px}
+@media(max-width:480px){.gate-preview{grid-template-columns:1fr}}
 .gate-hint{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0;letter-spacing:.02em}
 .gate-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin:20px 0 0}
 .gate-box-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
@@ -194,13 +197,16 @@ input.otp-input:focus{border-color:rgba(0,232,145,0.45)}
       <div class="gate-card-label">Operacional</div>
       <div class="gate-card-era" id="gate-op-era">—</div>
       <div class="gate-card-name" id="gate-op-name">—</div>
+      <div class="gate-card-score" id="gate-op-score"></div>
     </div>
     <div class="gate-card" id="gate-com-card">
       <div class="gate-card-label">Comercial</div>
       <div class="gate-card-era" id="gate-com-era">—</div>
       <div class="gate-card-name" id="gate-com-name">—</div>
+      <div class="gate-card-score" id="gate-com-score"></div>
     </div>
   </div>
+  <p class="gate-score-note">Puntaje preliminar, basado en tus respuestas.</p>
   <p class="gate-hint">↓ Desbloquea tu interpretación completa</p>
 
   <div class="gate-box">
@@ -362,6 +368,7 @@ function eraIndice(score, total) {
 }
 function calcEra(score, total) { return Math.floor(eraIndice(score, total) / 3) + 1; }
 function calcSub(score, total) { return ['-', '', '+'][eraIndice(score, total) % 3]; }
+function puntajeEra(score, total) { return (Math.round((2 * (score / total) - 1) * 10) / 10).toFixed(1); }
 
 function startQuiz(pos) {
   // Clic en "Empezar" (test_start recién se dispara al responder la primera pregunta)
@@ -484,12 +491,14 @@ function showGate() {
     document.getElementById('gate-op-era').textContent = eraOpStr;
     document.getElementById('gate-op-era').style.color = ERA_COLORS[eraOp];
     document.getElementById('gate-op-name').textContent = ERA_NAMES[eraOp];
+    document.getElementById('gate-op-score').textContent = `Puntaje preliminar: ${puntajeEra(opScore, 5).replace('.', ',')} de 5`;
 
     const comCard = document.getElementById('gate-com-card');
     comCard.style.borderTopColor = ERA_COLORS[eraCom];
     document.getElementById('gate-com-era').textContent = eraComStr;
     document.getElementById('gate-com-era').style.color = ERA_COLORS[eraCom];
     document.getElementById('gate-com-name').textContent = ERA_NAMES[eraCom];
+    document.getElementById('gate-com-score').textContent = `Puntaje preliminar: ${puntajeEra(comScore, 5).replace('.', ',')} de 5`;
 
     const gateEl = document.getElementById('gate-step');
     gateEl.style.display = 'block';
