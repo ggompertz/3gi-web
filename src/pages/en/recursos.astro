@@ -142,23 +142,6 @@ import Layout from '../../layouts/Layout.astro';
     });
   });
 
-  // Preselecciona la guía si llega por ?pdf=slug (ej. desde el DM del bot de
-  // comentarios) — sin esto, la persona pide una guía específica y aterriza
-  // en la grilla completa teniendo que elegir de nuevo, rompiendo la promesa
-  // del DM ("aquí está la guía que pediste").
-  // claude-security finding F7 (2026-09-12): preselectSlug was concatenated
-  // unsanitized into a CSS selector — a value with quotes/brackets broke the
-  // querySelector (SyntaxError) and aborted the rest of the script. Compared
-  // via dataset instead of interpolating the string into the selector.
-  var preselectSlug = new URLSearchParams(location.search).get('pdf');
-  if (preselectSlug) {
-    var preselectBtn = Array.prototype.find.call(
-      document.querySelectorAll('[data-open-modal]'),
-      function (btn) { return btn.dataset.slug === preselectSlug; }
-    );
-    if (preselectBtn) preselectBtn.click();
-  }
-
   document.getElementById('lmClose').addEventListener('click', function () {
     backdrop.classList.remove('open');
   });
@@ -176,8 +159,21 @@ import Layout from '../../layouts/Layout.astro';
 
   var TS_SITEKEY = '0x4AAAAAAFYI-afz79avBbdL';
   var tsWidget = null;
+  var tsEsperando = false;
   function renderTurnstile() {
-    if (tsWidget !== null || !window.turnstile) return;
+    if (tsWidget !== null) return;
+    if (!window.turnstile) {
+      // api.js se carga async: con ?pdf=slug el formulario se abre antes de que termine de cargar y el widget
+      // nunca se dibujaba. Se espera su evento load (una sola vez) y se dibuja si el formulario sigue abierto.
+      var apiScript = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
+      if (!tsEsperando && apiScript) {
+        tsEsperando = true;
+        apiScript.addEventListener('load', function () {
+          if (backdrop.classList.contains('open')) renderTurnstile();
+        });
+      }
+      return;
+    }
     tsWidget = window.turnstile.render('#lmTurnstile', { sitekey: TS_SITEKEY, theme: 'dark' });
   }
   function resetTurnstile() {
@@ -240,6 +236,26 @@ import Layout from '../../layouts/Layout.astro';
         submitBtn.textContent = 'Send me the PDF';
       });
   });
+
+  // Debe ir AL FINAL del script: el clic abre el formulario y llama a renderTurnstile(), que usa tsWidget,
+  // TS_SITEKEY y tsEsperando. Con var, esas variables existen pero valen undefined hasta que se ejecuta su
+  // asignación; si el clic corre antes, tsWidget !== null es true y el widget nunca se dibuja.
+  // Preselecciona la guía si llega por ?pdf=slug (ej. desde el DM del bot de
+  // comentarios) — sin esto, la persona pide una guía específica y aterriza
+  // en la grilla completa teniendo que elegir de nuevo, rompiendo la promesa
+  // del DM ("aquí está la guía que pediste").
+  // claude-security finding F7 (2026-09-12): preselectSlug was concatenated
+  // unsanitized into a CSS selector — a value with quotes/brackets broke the
+  // querySelector (SyntaxError) and aborted the rest of the script. Compared
+  // via dataset instead of interpolating the string into the selector.
+  var preselectSlug = new URLSearchParams(location.search).get('pdf');
+  if (preselectSlug) {
+    var preselectBtn = Array.prototype.find.call(
+      document.querySelectorAll('[data-open-modal]'),
+      function (btn) { return btn.dataset.slug === preselectSlug; }
+    );
+    if (preselectBtn) preselectBtn.click();
+  }
 })();
 </script>
 
