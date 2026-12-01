@@ -102,7 +102,11 @@ import Layout from '../../layouts/Layout.astro';
       </div>
       <div class="lm-consent">
         <input type="checkbox" id="lmConsent" name="consentimiento" required />
-        <label for="lmConsent">I agree to receive the resource and communications from 3G Intelligence. See <a href="/privacidad" target="_blank">privacy policy</a>.</label>
+        <label for="lmConsent">I understand that 3G Intelligence will use my name and email to send me this resource. See <a href="/privacidad" target="_blank">privacy policy</a>.</label>
+      </div>
+      <div class="lm-consent">
+        <input type="checkbox" id="lmComunicaciones" name="comunicaciones" />
+        <label for="lmComunicaciones">I would like to receive news and case studies from 3G Intelligence by email (optional; I can unsubscribe at any time).</label>
       </div>
       <div id="lmTurnstile" style="margin:0 0 14px"></div>
       <button type="submit" class="btn btn-primary pdf-btn" id="lmSubmit">Send me the PDF</button>
@@ -199,6 +203,7 @@ import Layout from '../../layouts/Layout.astro';
       email: document.getElementById('lmEmail').value,
       pdf_slug: currentSlug,
       consentimiento: document.getElementById('lmConsent').checked,
+      comunicaciones: document.getElementById('lmComunicaciones').checked,
       utm: getUtm(),
       turnstile_token: tsToken,
     };
