@@ -34,7 +34,7 @@ async function corrida({ ruta, modo, perfil }) {
     await page.waitForFunction(() => {
       try { window.turnstile.getResponse(); } catch { return false; }
       return document.getElementById('lmTurnstile').getBoundingClientRect().height > 0;
-    }, null, { timeout: 15000, polling: 200 });
+    }, null, { timeout: 30000, polling: 200 });
     return true;
   } catch { return false; } finally { await ctx.close(); }
 }
