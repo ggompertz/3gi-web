@@ -95,6 +95,8 @@ input.f-input::placeholder{color:#4b5563}
 input.otp-input{width:100%;background:#ffffff0d;border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--offwh);font-size:22px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.2em;text-align:center;outline:none;transition:border-color .2s}
 input.otp-input:focus{border-color:rgba(0,232,145,0.45)}
 .otp-resend{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.f-privacidad{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.f-privacidad a{color:var(--muted);text-decoration:underline}
 .otp-resend button{background:none;border:none;color:var(--amber);cursor:pointer;font-size:12px;text-decoration:underline}
 
 /* ERA Journey intro */
@@ -232,6 +234,7 @@ input.otp-input:focus{border-color:rgba(0,232,145,0.45)}
         </div>
       </div>
       <button class="btn-primary" id="g-btn-otp" onclick="gateOtp()">Ver mi informe ERA →</button>
+      <p class="f-privacidad">Usamos tu nombre y correo solo para enviarte el código y tu informe. Responsable: 3GI SpA. <a href="/privacidad" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.</p>
     </div>
 
     <div id="gate-otp-wrap" style="display:none">
