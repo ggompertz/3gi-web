@@ -69,6 +69,8 @@ input.f-input::placeholder{color:#4b5563}
 input.otp-input{width:100%;background:#ffffff0d;border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--offwh);font-size:22px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.2em;text-align:center;outline:none;transition:border-color .2s}
 input.otp-input:focus{border-color:#00e89166}
 .otp-resend{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.f-privacidad{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.f-privacidad a{color:var(--muted);text-decoration:underline}
 .otp-resend button{background:none;border:none;color:var(--green);cursor:pointer;font-size:12px;text-decoration:underline}
 @media(max-width:600px){main{padding:60px 20px 80px}.era-grid{flex-direction:column}}
 </style>
@@ -129,6 +131,7 @@ input.otp-input:focus{border-color:#00e89166}
         </div>
       </div>
       <button class="btn-primary" id="btn-send-otp" onclick="sendOtp()">Generate my AI analysis →</button>
+      <p class="f-privacidad">We use your name and email only to send you the code and your report. Data controller: 3GI SpA. <a href="/en/privacidad" target="_blank" rel="noopener noreferrer">Privacy policy</a>.</p>
     </div>
 
     <div id="otp-step">
