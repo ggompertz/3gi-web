@@ -24,12 +24,10 @@ export const OFERTA = {
   },
   // Radar + Propuesta del Plan de Vuelo: plazo mínimo del tramo inicial (antes escrito a mano en el FAQ como «3–4 semanas»).
   inicio: { desdeSemanas: 3 },
+  // Data Foundation: a cotizar según alcance (RF-31, 29/11). Sin niveles ni rangos publicados: el alcance y el valor se
+  // definen en un levantamiento después del Radar.
   dataFoundation: {
-    niveles: [
-      { id: 'N1', usd: [800, 2500] },
-      { id: 'N2', usd: [2500, 6000] },
-      { id: 'N3', usd: [6000, 15000] },
-    ],
+    aCotizar: true,
     certificado: { codigo: 'DRC-DF', validezMeses: 12 },
   },
   planDeVuelo: {
@@ -69,7 +67,6 @@ export function montosPermitidos() {
   const s = new Set();
   const add = (x) => { if (typeof x === 'number') s.add(x); else if (Array.isArray(x)) x.forEach(add); };
   OFERTA.radar.express.tramos.forEach((t) => add(t.usd));
-  OFERTA.dataFoundation.niveles.forEach((n) => add(n.usd));
   add(OFERTA.planDeVuelo.propuesta.desdeUSD);
   add(OFERTA.planDeVuelo.ejecucion.umbralROIUSD);
   OFERTA.piloto.forEach((p) => add(p.usd));
@@ -90,7 +87,6 @@ function tokens(lang) {
     radarRango: usdRango(radarExpressRango(), lang),
     pdvDesde: usd(pdv.propuesta.desdeUSD, lang),
     umbralROI: usd(pdv.ejecucion.umbralROIUSD, lang),
-    dfRango: usdRango([OFERTA.dataFoundation.niveles[0].usd[0], OFERTA.dataFoundation.niveles[2].usd[1]], lang),
     pilotoRango: usdRango([OFERTA.piloto[0].usd[0], OFERTA.piloto[2].usd[1]], lang),
     ventana: String(pdv.propuesta.ventanaCotizacionEjecucionDias),
     pct: `${pdv.ejecucion.pctROI[0]}–${pdv.ejecucion.pctROI[1]}`,
