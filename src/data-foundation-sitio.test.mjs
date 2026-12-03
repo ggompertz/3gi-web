@@ -28,4 +28,5 @@ test('las promesas de certificado aprobadas están en español e inglés', () =>
     'we can issue a <strong>Data Readiness Certificate</strong> after verifying the process data',
     'When Data Foundation is complete, we issue the certificate if the process data meets the verified minimum.']) assert.ok(precios.includes(frase), frase);
   assert.match(leer('./pages/llms.txt.ts'), /Data Foundation a cotizar según alcance\./);
+  assert.doesNotMatch(precios, /Data Foundation Certificate/, 'el certificado se llama Data Readiness Certificate');
 });
