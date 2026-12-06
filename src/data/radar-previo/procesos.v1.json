@@ -1,0 +1,311 @@
+{
+  "plantilla": "procesos",
+  "version": "1.0.0",
+  "secciones": [
+    {
+      "id": "ps1",
+      "preguntas": [
+        "p01",
+        "p02",
+        "p03"
+      ]
+    },
+    {
+      "id": "ps2",
+      "preguntas": [
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08"
+      ]
+    },
+    {
+      "id": "ps3",
+      "preguntas": [
+        "p09"
+      ]
+    },
+    {
+      "id": "ps4",
+      "preguntas": [
+        "p10"
+      ]
+    },
+    {
+      "id": "ps5",
+      "preguntas": [
+        "p11",
+        "p12",
+        "p12m"
+      ]
+    },
+    {
+      "id": "ps6",
+      "preguntas": [
+        "p13",
+        "p14",
+        "p15"
+      ]
+    },
+    {
+      "id": "ps7",
+      "preguntas": [
+        "p16",
+        "p17",
+        "p18",
+        "p19"
+      ]
+    }
+  ],
+  "preguntas": {
+    "p01": {
+      "destino": "contexto",
+      "tipo": "texto_largo",
+      "obligatoria": true
+    },
+    "p02": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p03": {
+      "destino": "contexto",
+      "tipo": "repetidor",
+      "obligatoria": true,
+      "min": 1,
+      "max": 8,
+      "campos": {
+        "area": {
+          "tipo": "seleccion",
+          "opciones": [
+            "comercial",
+            "operacion_entrega",
+            "atencion_clientes",
+            "administracion_finanzas",
+            "otra"
+          ],
+          "requerido": true
+        },
+        "area_otra": {
+          "tipo": "texto_corto",
+          "max_chars": 100
+        },
+        "personas": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 500
+        },
+        "lidera_cargo": {
+          "tipo": "texto_corto",
+          "max_chars": 100
+        },
+        "herramientas": {
+          "tipo": "texto_corto",
+          "max_chars": 300
+        }
+      }
+    },
+    "p04": {
+      "destino": "contexto",
+      "tipo": "repetidor",
+      "obligatoria": true,
+      "min": 1,
+      "max": 12,
+      "campos": {
+        "paso": {
+          "tipo": "texto_corto",
+          "max_chars": 150,
+          "requerido": true
+        },
+        "quien": {
+          "tipo": "texto_corto",
+          "max_chars": 150
+        },
+        "herramienta": {
+          "tipo": "texto_corto",
+          "max_chars": 150
+        },
+        "registro": {
+          "tipo": "texto_corto",
+          "max_chars": 150
+        },
+        "avanza": {
+          "tipo": "texto_corto",
+          "max_chars": 300
+        },
+        "tarda": {
+          "tipo": "texto_corto",
+          "max_chars": 100
+        }
+      }
+    },
+    "p05": {
+      "destino": "contexto",
+      "tipo": "texto_largo",
+      "obligatoria": true
+    },
+    "p06": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p07": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p08": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p09": {
+      "destino": "contexto",
+      "tipo": "repetidor",
+      "obligatoria": true,
+      "min": 1,
+      "max": 4,
+      "campos": {
+        "resultado": {
+          "tipo": "seleccion",
+          "opciones": [
+            "bien",
+            "complicado"
+          ],
+          "requerido": true
+        },
+        "que_cuando": {
+          "tipo": "texto_corto",
+          "max_chars": 200,
+          "requerido": true
+        },
+        "paso_a_paso": {
+          "tipo": "texto_largo"
+        },
+        "atraso_acierto": {
+          "tipo": "texto_largo"
+        },
+        "quien_noto": {
+          "tipo": "texto_corto",
+          "max_chars": 200
+        },
+        "resolucion": {
+          "tipo": "texto_largo"
+        },
+        "dias_factura": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 730
+        }
+      }
+    },
+    "p10": {
+      "destino": "contexto",
+      "tipo": "repetidor",
+      "min": 0,
+      "max": 10,
+      "campos": {
+        "area_cargo": {
+          "tipo": "texto_corto",
+          "max_chars": 150,
+          "requerido": true
+        },
+        "tarea": {
+          "tipo": "texto_corto",
+          "max_chars": 300,
+          "requerido": true
+        },
+        "horas": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 168
+        },
+        "si_no_se_hace": {
+          "tipo": "texto_corto",
+          "max_chars": 300
+        }
+      }
+    },
+    "p11": {
+      "destino": "contexto",
+      "tipo": "compuesto",
+      "campos": {
+        "entregas_mes": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 100000
+        },
+        "cotizaciones_mes": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 100000
+        },
+        "aprobadas_de_10": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 10
+        },
+        "minutos_cotizacion": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 10000
+        },
+        "dias_entrega_factura": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 730
+        },
+        "sin_saber_facturadas": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 100000
+        }
+      }
+    },
+    "p12": {
+      "destino": "contexto",
+      "tipo": "numero",
+      "obligatoria": true,
+      "min": 0,
+      "max": 1000000000000
+    },
+    "p13": {
+      "destino": "contexto",
+      "tipo": "texto_largo",
+      "obligatoria": true
+    },
+    "p14": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p15": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p16": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p17": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p18": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p19": {
+      "destino": "contexto",
+      "tipo": "texto_largo"
+    },
+    "p12m": {
+      "destino": "contexto",
+      "tipo": "seleccion",
+      "opciones": [
+        "clp",
+        "usd",
+        "mxn",
+        "cop",
+        "pen",
+        "otra"
+      ]
+    }
+  }
+}

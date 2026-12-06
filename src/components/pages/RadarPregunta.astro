@@ -28,7 +28,7 @@ const ayudaId = `rp-a-${id}`;
       {def.tipo === 'compuesto' && camposDe(def).map(([k, c]) => <RadarCampo path={`${id}.${k}`} def={c} dic={dic.campos[k]} t={t} />)}
 
       {def.tipo === 'repetidor' && (
-        <div class="rp-repetidor" data-repetidor data-max={def.max}>
+        <div class="rp-repetidor" data-repetidor data-max={def.max} data-fila-fmt={dic.fila ?? t.ui.tarea_n}>
           <template data-fila>
             <div class="rp-fila" data-fila-activa>
               <p class="rp-fila-t" data-fila-titulo></p>
@@ -37,7 +37,7 @@ const ayudaId = `rp-a-${id}`;
             </div>
           </template>
           <div data-filas></div>
-          <button type="button" class="rp-btn rp-btn-sec" data-agregar-fila>{t.ui.agregar_tarea}</button>
+          <button type="button" class="rp-btn rp-btn-sec" data-agregar-fila>{dic.agregar ?? t.ui.agregar_tarea}</button>
         </div>
       )}
 

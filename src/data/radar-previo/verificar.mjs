@@ -17,7 +17,11 @@ export function verificarHashes(archivos, registro) {
   }
 }
 
-/** Une core + módulos en un índice (misma regla que indexarEstructura del Worker). */
+/**
+ * Une estructuras en un índice (misma regla que indexarEstructura del Worker). Cada sección queda marcada con `plantilla`, el nombre de
+ * la estructura de la que viene (`core`, `financiero`, `procesos`, `tecnico`): la página muestra solo las secciones cuyas plantillas
+ * forman la del enlace («procesos+tecnico» → procesos y tecnico). Las insertadas por un módulo conservan además `modulo`.
+ */
 export function combinar(estructuras) {
   const preguntas = {};
   const secciones = [];
@@ -29,9 +33,9 @@ export function combinar(estructuras) {
     if (e.inserta_despues) {
       const i = secciones.findIndex((s) => s.id === e.inserta_despues);
       if (i === -1) throw new Error(`SECCION_INEXISTENTE:${e.inserta_despues}`);
-      secciones.splice(i + 1, 0, ...e.secciones.map((s) => ({ ...s, modulo: e.plantilla })));
+      secciones.splice(i + 1, 0, ...e.secciones.map((s) => ({ ...s, plantilla: e.plantilla, modulo: e.plantilla })));
     } else {
-      secciones.push(...e.secciones);
+      secciones.push(...e.secciones.map((s) => ({ ...s, plantilla: e.plantilla })));
     }
   }
   return { preguntas, secciones, obligatorias: Object.keys(preguntas).filter((id) => preguntas[id].obligatoria) };

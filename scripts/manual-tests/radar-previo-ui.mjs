@@ -28,7 +28,9 @@ let VAL = null;
 if (existsSync(VALIDAR_JS)) {
   const v = await import(VALIDAR_JS);
   const leer = (f) => JSON.parse(readFileSync(RAIZ_WEB + 'src/data/radar-previo/' + f, 'utf8'));
-  VAL = { ...v, idx: v.indexarEstructura([leer('core.v1.json'), leer('financiero.v1.json')]) };
+  const ARCH = { core: ['core.v1.json'], 'core+financiero': ['core.v1.json', 'financiero.v1.json'], procesos: ['procesos.v1.json'], 'procesos+tecnico': ['procesos.v1.json', 'tecnico.v1.json'] };
+  const idxDe = (p) => v.indexarEstructura(ARCH[p].map(leer));
+  VAL = { ...v, idx: idxDe('core+financiero'), idxDe };
 } else console.log('  (sin validador del Worker: se omiten las pruebas de «Otro» que dependen de él)');
 const fallos = [];
 let verificaciones = 0;
@@ -67,7 +69,7 @@ function crearApi(inicial = {}) {
         return json(409, { error: 'CONFLICTO', actualizado_en: ts(), respuestas: f.respuestas });
       }
       if (a.validar && VAL) {
-        const r = VAL.validarCambios(VAL.idx, cuerpo.cambios, f.respuestas);
+        const r = VAL.validarCambios(VAL.idxDe(f.plantilla), cuerpo.cambios, f.respuestas);
         if (!r.ok) return json(422, { error: 'VALIDACION', campos: r.errores.map((e) => ({ id: e.id, codigo: e.codigo })) });
         cuerpo.cambios = r.normalizados;
       }
@@ -78,7 +80,7 @@ function crearApi(inicial = {}) {
       return json(200, { actualizado_en: ts(), estado: f.estado });
     }
     if (url.pathname === '/v1/enviar') {
-      const faltan = a.validar && VAL ? VAL.faltantes(VAL.idx, f.respuestas) : OBLIGATORIAS.filter((id) => f.respuestas[id] === undefined);
+      const faltan = a.validar && VAL ? VAL.faltantes(VAL.idxDe(f.plantilla), f.respuestas) : OBLIGATORIAS.filter((id) => f.respuestas[id] === undefined);
       if (faltan.length) return json(422, { error: 'FALTAN', ids: faltan });
       f.estado = 'enviado'; f.n++;
       return json(200, { enviado_en: ts(), actualizado_en: ts() });
@@ -159,13 +161,13 @@ console.log('T2 enlace inválido y errores de carga');
 // ── T4 · restaurar respuestas ─────────────────────────────────────────────────
 console.log('T4 restauración de respuestas');
 {
-  const api = crearApi({ respuestas: { n01: 'Asesoría de inversiones', n10: 'excel', n13: ['salud', 'menores'], n06: [{ area: 'cumplimiento', descripcion: 'Registrar recomendaciones', horas: 6, frecuencia: 'semanal' }, { descripcion: 'Enviar reportes' }], n03: { _: 'no_se' }, n02: { personas: 3, composicion: 'ambos' } }, progreso: { s1: true } });
+  const api = crearApi({ respuestas: { n01: 'Asesoría de inversiones', n10: ['excel'], n13: ['salud', 'menores'], n06: [{ area: 'cumplimiento', descripcion: 'Registrar recomendaciones', horas: 6, frecuencia: 'semanal' }, { descripcion: 'Enviar reportes' }], n03: { _: 'no_se' }, n02: { personas: 3, composicion: 'ambos' } }, progreso: { s1: true } });
   const t = await abrir({ api }); await ya(t.page);
   ok((await t.page.locator('[data-empezar-txt]').innerText()) === 'Continuar donde quedé', 'con progreso el botón dice «Continuar donde quedé»');
   ok((await t.page.inputValue('[data-campo="n01"]')) === 'Asesoría de inversiones', 'restaura un texto');
   ok(await t.page.isChecked('[data-campo="n10"][value="excel"]'), 'restaura una selección');
   ok((await t.page.locator('[data-campo="n13"]:checked').count()) === 2, 'restaura una multiselección');
-  ok((await t.page.locator('[data-fila-activa]').count()) === 2 && (await t.page.inputValue('[data-campo="n06[1].descripcion"]')) === 'Enviar reportes', 'restaura las dos filas del repetidor con sus índices');
+  ok((await t.page.locator('[data-pregunta="n06"] [data-fila-activa]').count()) === 2 && (await t.page.inputValue('[data-campo="n06[1].descripcion"]')) === 'Enviar reportes', 'restaura las dos filas del repetidor con sus índices');
   ok(await t.page.isChecked('[data-nose="n03"]') && await t.page.locator('[data-campo="n03.clientes"]').first().isDisabled(), '«No sé» queda marcado y bloquea los controles');
   ok((await t.page.inputValue('[data-campo="n02.personas"]')) === '3', 'restaura un número dentro de una pregunta compuesta');
   await t.ctx.close();
@@ -404,7 +406,7 @@ console.log('T17 inglés (/en/radar/previo/)');
   ok(!ESPANOL.test(revision), 'la pantalla de revisión no tiene español');
 
   // completar lo obligatorio y enviar
-  api.fila.respuestas = { ...api.fila.respuestas, n01: 'x', n02: { personas: 1 }, n06: [{ descripcion: 'x' }], n09: { herramientas: ['excel'] }, n10: 'excel', n26: 'x' };
+  api.fila.respuestas = { ...api.fila.respuestas, n01: 'x', n02: { personas: 1 }, n06: [{ descripcion: 'x' }], n09: { herramientas: ['excel'] }, n10: ['excel'], n26: 'x' };
   api.fila.n++;
   await t.page.reload(); await ya(t.page);
   await t.page.click('[data-empezar]');
@@ -600,6 +602,51 @@ if (VAL) {
   await t.page.click('[data-ir-pregunta="n10o"]');
   ok((await t.page.locator('[data-pregunta="n10o"] [data-error]').innerText()) === 'Write which one (at least 3 characters).', 'en inglés el error del mínimo está en inglés');
   await t.ctx.close();
+}
+
+// ── T20 · plantillas sin núcleo: procesos y procesos+tecnico ──────────────────
+console.log('T20 plantillas procesos y procesos+tecnico');
+if (VAL) {
+  const api = crearApi({ plantilla: 'procesos+tecnico' }); api.validar = true;
+  const t = await abrir({ api }); await ya(t.page);
+  ok(await t.page.locator('li[data-solo-base="procesos"]').first().isVisible() && !(await t.page.locator('li[data-solo-base="core"]').isVisible()), 'la introducción muestra la duración de procesos (60 a 90 min) y no la del núcleo');
+  await t.page.click('[data-empezar]');
+  ok((await seccionVisible(t.page).locator('[data-prog-txt]').innerText()).includes('de 8'), 'procesos+tecnico: 8 secciones');
+  const vistas = [];
+  for (let i = 0; i < 8; i++) { vistas.push(await pantalla(t.page)); if (i < 7) await siguiente(t.page); }
+  ok(JSON.stringify(vistas) === JSON.stringify(['seccion:ps1', 'seccion:ps2', 'seccion:st1', 'seccion:ps3', 'seccion:ps4', 'seccion:ps5', 'seccion:ps6', 'seccion:ps7']), `recorre solo procesos y el módulo técnico, en orden (${vistas.join(',')})`);
+  // Repetidores: nombre de fila propio y filas guardadas sin campo «descripcion»
+  await t.page.click('[data-ir="anterior"]:visible'); for (let i = 0; i < 6; i++) await t.page.click('[data-ir="anterior"]:visible');
+  ok((await pantalla(t.page)) === 'seccion:ps1', 'vuelve a la primera sección');
+  ok((await t.page.locator('[data-pregunta="p03"] [data-fila-titulo]').first().innerText()) === 'Área 1', 'la fila de áreas se llama «Área 1», no «Tarea 1»');
+  ok((await t.page.locator('[data-pregunta="p03"] [data-agregar-fila]').innerText()) === 'Agregar otra área', 'el botón dice «Agregar otra área»');
+  await t.page.fill('[data-campo="p01"]', 'Mantención de equipos');
+  await t.page.selectOption('[data-campo="p03[0].area"]', 'operacion_entrega').catch(async () => t.page.check('[data-campo="p03[0].area"][value="operacion_entrega"]'));
+  await t.page.fill('[data-campo="p03[0].personas"]', '5');
+  await esperar(1800);
+  ok(JSON.stringify(api.fila.respuestas.p03) === JSON.stringify([{ area: 'operacion_entrega', personas: 5 }]), `la fila de áreas se guarda con su área (sin «descripcion»): ${JSON.stringify(api.fila.respuestas.p03)}`);
+  await siguiente(t.page);
+  ok((await t.page.locator('[data-pregunta="p04"] [data-fila-titulo]').first().innerText()) === 'Paso 1', 'la fila del camino se llama «Paso 1»');
+  await t.page.fill('[data-campo="p04[0].quien"]', 'Comercial'); await esperar(1500);
+  ok(api.fila.respuestas.p04 === undefined, 'un paso sin su nombre (campo requerido) no se envía: el Worker lo rechazaría');
+  await t.page.fill('[data-campo="p04[0].paso"]', 'Llega la solicitud'); await esperar(1800);
+  ok(api.fila.respuestas.p04?.[0]?.paso === 'Llega la solicitud', 'con el nombre del paso, la fila se guarda');
+  ok(!Object.keys(api.fila.respuestas).some((id) => /^[nf]\d/.test(id)), 'no viaja ninguna respuesta del núcleo v1');
+  // Revisión: obligatorias de esta plantilla, incluido el módulo técnico
+  for (let i = 0; i < 12 && !(await t.page.locator('[data-pantalla="revision"]:not([hidden])').count()); i++) await siguiente(t.page);
+  const pend = await t.page.locator('[data-revision-lista] button').evaluateAll((bs) => bs.map((b) => b.dataset.irPregunta));
+  ok(JSON.stringify(pend) === JSON.stringify(['p05', 't01', 't03', 'p09', 'p12', 'p13']), `la revisión pide solo las obligatorias que faltan de esta plantilla (${pend.join(',')})`);
+  ok(t.errores.length === 0, `sin errores de JavaScript (${t.errores.join(' | ')})`);
+  await t.ctx.close();
+  // procesos sin módulo: 7 secciones, sin st1
+  const t2 = await abrir({ api: crearApi({ plantilla: 'procesos' }) }); await ya(t2.page); await t2.page.click('[data-empezar]');
+  ok((await seccionVisible(t2.page).locator('[data-prog-txt]').innerText()).includes('de 7'), 'procesos: 7 secciones (sin el módulo técnico)');
+  await t2.ctx.close();
+  // Inglés
+  const t3 = await abrir({ api: crearApi({ plantilla: 'procesos+tecnico', idioma: 'en' }), ruta: '/en/radar/previo/' }); await ya(t3.page); await t3.page.click('[data-empezar]');
+  ok((await t3.page.locator('[data-pregunta="p03"] [data-fila-titulo]').first().innerText()) === 'Area 1', 'en inglés la fila dice «Area 1»');
+  ok((await seccionVisible(t3.page).locator('h2').innerText()) === 'Your company and its areas', 'en inglés el título de la sección está en inglés');
+  await t3.ctx.close();
 }
 
 await browser.close();

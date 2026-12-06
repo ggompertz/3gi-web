@@ -1,0 +1,117 @@
+{
+  "plantilla": "tecnico",
+  "version": "1.0.0",
+  "inserta_despues": "ps2",
+  "secciones": [
+    {
+      "id": "st1",
+      "preguntas": [
+        "t01",
+        "t01o",
+        "t02",
+        "t03",
+        "t04",
+        "t04o",
+        "t05",
+        "t06"
+      ]
+    }
+  ],
+  "preguntas": {
+    "t01": {
+      "destino": "contexto",
+      "tipo": "multiseleccion",
+      "obligatoria": true,
+      "opciones": [
+        "orden_compra",
+        "hes_recepcion",
+        "informe_firmado",
+        "certificado",
+        "otro",
+        "ninguno"
+      ],
+      "exclusiva": "ninguno"
+    },
+    "t01o": {
+      "destino": "contexto",
+      "tipo": "texto_corto",
+      "obligatoria": true,
+      "min_chars": 3,
+      "max_chars": 300,
+      "visible_si": {
+        "pregunta": "t01",
+        "op": "incluye",
+        "valor": "otro"
+      }
+    },
+    "t02": {
+      "destino": "contexto",
+      "tipo": "texto_corto",
+      "max_chars": 300
+    },
+    "t03": {
+      "destino": "contexto",
+      "tipo": "seleccion",
+      "obligatoria": true,
+      "opciones": [
+        "menos_7",
+        "r7_15",
+        "r16_30",
+        "mas_30",
+        "no_aplica"
+      ]
+    },
+    "t04": {
+      "destino": "contexto",
+      "tipo": "multiseleccion",
+      "opciones": [
+        "papel",
+        "whatsapp",
+        "planilla",
+        "app",
+        "verbal",
+        "otro"
+      ]
+    },
+    "t04o": {
+      "destino": "contexto",
+      "tipo": "texto_corto",
+      "obligatoria": true,
+      "min_chars": 3,
+      "max_chars": 300,
+      "visible_si": {
+        "pregunta": "t04",
+        "op": "incluye",
+        "valor": "otro"
+      }
+    },
+    "t05": {
+      "destino": "contexto",
+      "tipo": "seleccion",
+      "opciones": [
+        "ninguno",
+        "r1_5",
+        "r6_15",
+        "mas_15"
+      ]
+    },
+    "t06": {
+      "destino": "contexto",
+      "tipo": "compuesto",
+      "campos": {
+        "tiene": {
+          "tipo": "seleccion",
+          "opciones": [
+            "si",
+            "algunos",
+            "no"
+          ]
+        },
+        "como_avisan": {
+          "tipo": "texto_corto",
+          "max_chars": 300
+        }
+      }
+    }
+  }
+}

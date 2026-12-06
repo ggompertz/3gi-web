@@ -7,7 +7,8 @@ import { combinar } from '../data/radar-previo/verificar.mjs';
 import { razonesDeEspanol } from '../integrations/guardia-idioma.mjs';
 
 const dir = fileURLToPath(new URL('../data/radar-previo/', import.meta.url));
-const estructura = combinar(['core.v1.json', 'financiero.v1.json'].map((f) => JSON.parse(readFileSync(dir + f, 'utf8'))));
+const estructura = combinar(['core.v1.json', 'financiero.v1.json', 'procesos.v1.json', 'tecnico.v1.json'].map((f) => JSON.parse(readFileSync(dir + f, 'utf8'))));
+const minutosDe = (l, plantillas) => estructura.secciones.filter((s) => plantillas.includes(s.plantilla)).reduce((n, s) => n + radarPrevio[l].secciones[s.id].minutos, 0);
 const copia = (l = 'es') => structuredClone(radarPrevio[l]);
 const IDIOMAS = ['es', 'en'];
 
@@ -19,7 +20,7 @@ function aplanar(o, pref = '', out = {}) {
 const textos = (l) => aplanar(radarPrevio[l]);
 
 for (const l of IDIOMAS) {
-  test(`[${l}] el diccionario cubre exactamente la estructura: 35 preguntas, todas las opciones y todas las secciones`, () => {
+  test(`[${l}] el diccionario cubre exactamente la estructura de las 4 plantillas: preguntas, opciones, campos y secciones`, () => {
     assert.deepEqual(problemasDeCobertura(estructura, radarPrevio[l]), []);
     assert.doesNotThrow(() => verificarCobertura(estructura, radarPrevio[l]));
   });
@@ -32,9 +33,21 @@ for (const l of IDIOMAS) {
     assert.doesNotMatch(todo, /(?<![\p{L}])(acá|vos|tenés|querés|hacés|mirá|podés|decime|contame)(?![\p{L}])/iu);
   });
 
-  test(`[${l}] la duración declarada (20 a 25 minutos) coincide con la suma de los minutos por sección`, () => {
-    const total = Object.values(radarPrevio[l].secciones).reduce((n, s) => n + s.minutos, 0);
-    assert.ok(total >= 20 && total <= 28, `suma de minutos: ${total}`);
+  test(`[${l}] la duración declarada coincide con la suma de minutos de cada plantilla (núcleo 20 a 25; procesos 60 a 90)`, () => {
+    for (const [plantillas, min, max] of [[['core'], 20, 25], [['core', 'financiero'], 20, 28], [['procesos'], 60, 90], [['procesos', 'tecnico'], 60, 90]]) {
+      const total = minutosDe(l, plantillas);
+      assert.ok(total >= min && total <= max, `${plantillas.join('+')}: ${total} minutos`);
+    }
+    assert.match(radarPrevio[l].ui.intro_tiempo, /20.*25/);
+    assert.match(radarPrevio[l].ui.intro_tiempo_procesos, /60.*90/);
+  });
+
+  test(`[${l}] cada repetidor de procesos tiene nombre de fila con {n} y botón propio; n06 conserva los generales`, () => {
+    for (const id of ['p03', 'p04', 'p09', 'p10']) {
+      assert.match(radarPrevio[l].preguntas[id].fila, /\{n\}/, id);
+      assert.ok(radarPrevio[l].preguntas[id].agregar, id);
+    }
+    assert.equal(radarPrevio[l].preguntas.n06.fila, undefined);
   });
 }
 
