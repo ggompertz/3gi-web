@@ -19,7 +19,7 @@ const paraCliente = (d) => {
   return o;
 };
 const paraNavegador = {
-  secciones: estructura.secciones.map((s) => ({ id: s.id, modulo: s.modulo ?? null, preguntas: s.preguntas })),
+  secciones: estructura.secciones.map((s) => ({ id: s.id, plantilla: s.plantilla, preguntas: s.preguntas })),
   preguntas: Object.fromEntries(Object.entries(estructura.preguntas).map(([id, d]) => [id, paraCliente(d)])),
 };
 const json = JSON.stringify(paraNavegador).replace(/</g, '\\u003c');
@@ -53,7 +53,9 @@ const json = JSON.stringify(paraNavegador).replace(/</g, '\\u003c');
         <p class="rp-sub">{t.ui.subtitulo}</p>
         <ul class="rp-lista">
           <li>{t.ui.intro_guardado}</li>
-          <li>{t.ui.intro_tiempo}</li>
+          <li data-solo-base="core">{t.ui.intro_tiempo}</li>
+          <li data-solo-base="procesos" hidden>{t.ui.intro_tiempo_procesos}</li>
+          <li data-solo-base="procesos" hidden>{t.ui.intro_una_persona}</li>
           <li>{t.ui.intro_no_se}</li>
         </ul>
         <p class="rp-privacidad">{t.ui.intro_privacidad} <a href={t.enlaces.privacidad} target="_blank" rel="noopener noreferrer">{t.ui.privacidad_enlace}</a>.</p>
@@ -61,7 +63,7 @@ const json = JSON.stringify(paraNavegador).replace(/</g, '\\u003c');
       </section>
 
       {estructura.secciones.map((s) => (
-        <section class="rp-pantalla" data-pantalla="seccion" data-seccion={s.id} data-modulo={s.modulo} hidden>
+        <section class="rp-pantalla" data-pantalla="seccion" data-seccion={s.id} data-plantilla={s.plantilla} hidden>
           <div class="rp-prog">
             <p class="rp-prog-txt" data-prog-txt data-min={t.secciones[s.id].minutos}></p>
             <div class="rp-prog-bar" aria-hidden="true"><div class="rp-prog-fill" data-prog-fill></div></div>

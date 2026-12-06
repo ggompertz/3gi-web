@@ -116,7 +116,8 @@ function leerPregunta(id, { ignorarNoSe = false } = {}) {
       const o = {};
       for (const [k, c] of Object.entries(def.campos)) { const v = leerCampo(c, `${id}[${i}].${k}`); if (!vacia(v)) o[k] = v; }
       return o;
-    }).filter((o) => (o.descripcion ?? '').trim() !== '');
+    // Una fila viaja solo si trae sus campos requeridos (en n06, la descripción): el Worker rechazaría una fila a medias.
+    }).filter((o) => Object.entries(def.campos).every(([k, c]) => !c.requerido || (typeof o[k] === 'string' && o[k].trim() !== '')));
     return items.length ? items : undefined;
   }
   if (def.tipo === 'ref_repetidor') { const v = campo(id)?.value; return v === '' || v === undefined ? undefined : Number(v); }
@@ -153,13 +154,13 @@ function renombrar(fila, i) {
   for (const el of $$('[data-campo], [name]', fila)) {
     for (const a of ['data-campo', 'name']) { const v = el.getAttribute(a); if (v) el.setAttribute(a, v.replace(/\[(\d+|#)\]/, `[${i}]`)); }
   }
-  $('[data-fila-titulo]', fila).textContent = fmt(T.tarea_n, { n: i + 1 });
+  $('[data-fila-titulo]', fila).textContent = fmt(fila.closest('[data-repetidor]').dataset.filaFmt, { n: i + 1 });
 }
 function refrescarBotonesFila(id) {
   const rep = $('[data-repetidor]', $(`[data-pregunta="${id}"]`));
   const n = filasRep(id).length;
   $('[data-agregar-fila]', rep).hidden = n >= Number(rep.dataset.max);
-  filasRep(id).forEach((f, i) => { $('[data-quitar-fila]', f).hidden = n === 1; $('[data-fila-titulo]', f).textContent = fmt(T.tarea_n, { n: i + 1 }); });
+  filasRep(id).forEach((f, i) => { $('[data-quitar-fila]', f).hidden = n === 1; $('[data-fila-titulo]', f).textContent = fmt(rep.dataset.filaFmt, { n: i + 1 }); });
 }
 function agregarFila(id) {
   const rep = $('[data-repetidor]', $(`[data-pregunta="${id}"]`));
@@ -254,7 +255,11 @@ function actualizarPrecarga() {
 }
 
 // ── Secciones y revisión ───────────────────────────────────────────────────────
-const idsActivas = () => EST.secciones.filter((s) => !s.modulo || S.plantilla.includes(s.modulo)).map((s) => s.id);
+// Secciones de la plantilla del enlace: «core+financiero» muestra core y financiero; «procesos+tecnico», procesos y tecnico.
+// Coincidencia exacta por nombre (antes era una subcadena y el núcleo se mostraba siempre). Sin plantilla, el núcleo, como antes.
+const basesDe = () => (S.plantilla || 'core').split('+');
+const idsActivas = () => EST.secciones.filter((s) => basesDe().includes(s.plantilla)).map((s) => s.id);
+const preguntaActiva = (id) => S.seccionesActivas.includes(seccionDe(id));
 const seccionDe = (id) => EST.secciones.find((s) => s.preguntas.includes(id))?.id;
 
 function irASeccion(i) {
@@ -347,6 +352,7 @@ async function hacerGuardado() {
   const versiones = {};
   for (const id of [...S.sucias.keys()]) {
     if (S.conError.has(id)) continue;
+    if (!preguntaActiva(id)) { S.sucias.delete(id); continue; } // p. ej. n07 al quitar una fila en otra plantilla: no es de este formulario
     const v = leerPregunta(id);
     if (v === undefined) { S.sucias.delete(id); continue; } // nada enviable (p. ej. una selección vacía): no se reintenta
     cambios[id] = v; versiones[id] = S.sucias.get(id);
@@ -401,6 +407,7 @@ function aplicarServidor(d) {
   S.base = d.actualizado_en; S.respuestas = d.respuestas ?? {}; S.precarga = d.precarga ?? {};
   S.plantilla = d.plantilla ?? ''; S.servidor = d.estado; S.sucias.clear(); S.conError.clear();
   S.seccionesActivas = idsActivas();
+  for (const li of $$('[data-solo-base]')) li.hidden = li.dataset.soloBase !== basesDe()[0];
   for (const id of Object.keys(EST.preguntas)) escribirPregunta(id, S.respuestas[id]);
   actualizarRef();
   for (const id of Object.keys(EST.preguntas)) if (EST.preguntas[id].tipo === 'ref_repetidor' && S.respuestas[id] !== undefined) campo(id).value = String(S.respuestas[id]);
