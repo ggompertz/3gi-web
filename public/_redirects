@@ -14,3 +14,10 @@
 # /framework era un documento interno publicado por error (mapa de infraestructura); retirado el 2026-10-17. Sigue en el historial de git.
 /framework /metodologia 301
 /framework/ /metodologia 301
+# Agenda con origen (2026-12-14): /agenda/{red}[/{lugar}[/{pieza}]] lleva a Cal.com con la red como metadata, que n8n guarda.
+/agenda https://cal.com/3g-intelligence/30min 302
+/agenda/ https://cal.com/3g-intelligence/30min 302
+/agenda/:red https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic 302
+/agenda/:red/ https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic 302
+/agenda/:red/:lugar https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic&metadata[utm_campaign]=:lugar 302
+/agenda/:red/:lugar/:pieza https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic&metadata[utm_campaign]=:lugar&metadata[utm_content]=:pieza 302
