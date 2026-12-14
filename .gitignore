@@ -21,3 +21,6 @@ Thumbs.db
 .env
 .env.local
 graphify-out/
+
+# Cache local de Wrangler (incluye el identificador de la cuenta)
+.wrangler/
