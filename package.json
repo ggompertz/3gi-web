@@ -12,7 +12,7 @@
     "test:guias": "node --test src/guias-montos.test.mjs",
     "test:df": "node --test src/data-foundation-sitio.test.mjs",
     "test:radar": "node --test src/data/radar-previo/estructura.test.mjs src/i18n/radar-previo.test.mjs",
-    "test:agenda": "node --test src/agenda-origen.test.mjs",
+    "test:agenda": "node --test src/agenda-origen.test.mjs src/cal-bajo-demanda.test.mjs",
     "test:academia": "node scripts/probar-interruptor-academia.mjs",
     "test:barrido": "node scripts/manual-tests/barrido-movil.mjs"
   },

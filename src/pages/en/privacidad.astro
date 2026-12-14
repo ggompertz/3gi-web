@@ -5,7 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="Privacy Policy — 3G Intelligence" description="" lang="en">
   <div class="legal-doc">
     <h1>Privacy Policy</h1>
-    <div class="date">Last updated: December 2026 · Version 2026-12</div>
+    <div class="date">Last updated: December 2026 · Version 2026-12-14</div>
 
     <h2>1. Who we are</h2>
     <p>3G Intelligence offers AI and automation services for businesses: we assess where to apply AI, build the solutions and support their operation. Contact: <a href="mailto:chat@3gi.cl">chat@3gi.cl</a></p>
@@ -20,6 +20,7 @@ import Layout from '../../layouts/Layout.astro';
       <li>Business information entered in the Test ERA form (name, sector, size, processes)</li>
       <li>Information you or your company provide in the Radar Preparation questionnaire: how your business works (team, tools, processes, types of data you handle, security measures, sales channels, regulatory compliance and expectations), together with your name and contact email. We do not ask for personal data about your customers.</li>
       <li>Traffic analytics cookies (Google Analytics and PostHog) and advertising measurement cookies (LinkedIn) — see section 8</li>
+      <li>When you book a call (Cal.com form): name, email, date and time, whatever you write in the booking (for example, your company) and the network or campaign you came from, taken from the tags in the address</li>
       <li>A record of the steps of your journey in the ERA Test (page, step reached and campaign tags from the address; only if you accept cookies is your full journey followed) — see section 8</li>
     </ul>
 
@@ -29,6 +30,7 @@ import Layout from '../../layouts/Layout.astro';
       <li>To email you the resource you requested</li>
       <li>To follow up commercially with the prospect. If you downloaded a resource and agreed to receive communications, we send you up to three follow-up emails over the next 14 days (a reminder, a real case and a final notice), and only while you have not completed the ERA Test</li>
       <li>To answer the messages you send us by email</li>
+      <li>To arrange and prepare the call you book, and to know which post or network bookings come from</li>
       <li>To prepare and run your Radar and, if you request it, the follow-up work proposal (pre-contractual steps at your request)</li>
       <li>To generate the Radar report, for which part of your answers is processed with artificial intelligence models</li>
       <li>To generate internal diagnostic reports</li>
@@ -43,16 +45,17 @@ import Layout from '../../layouts/Layout.astro';
       <li><strong>Meta</strong> — WhatsApp Business messaging channel</li>
       <li><strong>Supabase</strong> — data storage (United States)</li>
       <li><strong>Hetzner</strong> — infrastructure hosting (Germany)</li>
-      <li><strong>Zoho</strong> — email: sending and receiving the emails we exchange with you</li>
-      <li><strong>Cloudflare</strong> — hosting and delivery of the site and of the service that receives the questionnaire</li>
-      <li><strong>Telegram</strong> — internal alerts to our team (company name and number of answers, never their content)</li>
+      <li><strong>Zoho</strong> — email and calendar: sending and receiving the emails we exchange with you and the calls you book</li>
+      <li><strong>Cal.com</strong> — call booking and video calls: it receives the data you enter when booking and the network or campaign you came from</li>
+      <li><strong>Cloudflare</strong> — hosting and delivery of the site and of the service that receives the questionnaire, and cookie-free visit measurement (Cloudflare Web Analytics)</li>
+      <li><strong>Telegram</strong> — internal alerts to our team: name, email, company or sector, ERA Test result, downloaded guide, visit origin and, if you comment on our Meta posts, your username and the comment text. From the Radar Preparation questionnaire, only the company name and number of answers, never their content</li>
       <li><strong>Google</strong> — website traffic analytics (Google Analytics), only if you accept analytics cookies (see section 8)</li>
       <li><strong>PostHog</strong> — product analytics and recordings of the journey on the site, only if you accept cookies (see section 8)</li>
       <li><strong>LinkedIn</strong> — advertising conversion measurement (LinkedIn Insight Tag), only if you accept cookies (see section 8)</li>
     </ul>
     <p><strong>Where your data is processed.</strong> 3G Intelligence's automation infrastructure and application servers are in Germany (Hetzner), and the database where your answers are stored is in the United States (Supabase). Cloudflare delivers the site from its global network. The other providers process data in the countries where their services operate, including the United States, under their own policies. If we transfer your data outside Chile, we do so only to these providers and only to provide the service described in this policy. You can ask us for more information at <a href="mailto:chat@3gi.cl">chat@3gi.cl</a>.</p>
 
-    <p><strong>Our basis for using your data.</strong> To send you communications and for analytics and advertising cookies, your consent, which you can withdraw at any time without affecting what came before. To email you the resource you requested and to prepare your Radar or a proposal, because you asked for it.</p>
+    <p><strong>Our basis for using your data.</strong> To send you communications and for analytics and advertising cookies, your consent, which you can withdraw at any time without affecting what came before. To email you the resource you requested and to prepare your Radar or a proposal, because you asked for it. To arrange the call you book, because you asked for it.</p>
 
     <h2>5. Data retention</h2>
     <p>Data is retained for the duration of the business relationship or until the user requests deletion. If no work is contracted with us, questionnaire answers and other preparation data are deleted or anonymized no later than 12 months after the last contact. The same applies to the data of people who download a resource or complete the ERA Test (name, email, answers and communication preferences): it is deleted or anonymized no later than 12 months after the last contact, unless you contract a service with us. The same period applies to the username and text of comments you leave on our Meta posts when we reply by message, to the phone number and messages of your conversations with our WhatsApp bot, and to the contact details of people we approached commercially where no service was contracted. If you have contact with us again, the period starts over. Our database provider's automatic backups are renewed periodically, so they may keep that data for a limited additional time. The questionnaire link expires after 14 days.</p>
@@ -73,6 +76,8 @@ import Layout from '../../layouts/Layout.astro';
     <h2>8. Cookies</h2>
     <p>With your consent we use three third-party tools: Google Analytics (via Google Tag Manager) to understand how this site is used; PostHog to analyze the ERA Test journey (page views, clicks, completed steps and recordings of your browsing on the site); and, if you arrive from a LinkedIn ad, the LinkedIn Insight Tag to measure how many people complete the ERA Test after seeing the ad. They are only loaded if you accept them in the notice shown on your first visit: if you reject them, none of them is loaded.</p>
     <p>Even if you reject cookies, the ERA Test and the resources pages record the steps of your journey (for example, which test question you are on and the page) using a random identifier that exists only in the memory of the page: it is not stored in your browser and it is lost when you change page or close it. If you arrived from an ad, we also record the campaign tags in the address (for example, the name of the campaign and of the ad), without storing them in your browser and only tied to the steps on that page. With your consent, that identifier is stored in your browser while the tab stays open, and those parameters are also recorded throughout your journey, so we can follow it in full. In both cases the record does not include your name, email or company data, and it is stored only on our own servers (Supabase). We also count, without identifying you, how many people accept or reject cookies. We use it to learn where people drop out of the test and improve it.</p>
+    <p>Also, without asking for consent: Cloudflare Web Analytics counts visits and measures site performance without cookies and without storing anything in your browser. The Cal.com booking form only loads when you press a button to book; once loaded, Cal.com may set its own technical cookies (for example, <code>__cf_bm</code>) under its own policy.</p>
+    <p>If you book a call, the campaign tags in the address are sent to Cal.com with the booking and are linked to your name and email, even if you rejected cookies.</p>
     <p>You can change your cookie decision at any time via the "Cookie preferences" link at the bottom of this page.</p>
     <table class="cookie-table">
       <tr class="row-head">
@@ -122,6 +127,12 @@ import Layout from '../../layouts/Layout.astro';
         <td>3G Intelligence</td>
         <td>Remember the questionnaire link so the page can be reloaded; strictly necessary</td>
         <td>Until the tab is closed</td>
+      </tr>
+      <tr>
+        <td>__cf_bm</td>
+        <td>Cal.com</td>
+        <td>Technical security cookie; only if you press a button to book</td>
+        <td>30 minutes</td>
       </tr>
     </table>
   </div>
