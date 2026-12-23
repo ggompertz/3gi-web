@@ -24,3 +24,5 @@
 # Enlace corto del «Acerca de» de LinkedIn (2026-12-23): lleva al Test ERA con sus UTM.
 /li/perfil /test-era/?utm_source=linkedin&utm_medium=organic&utm_campaign=perfil_gonzalo&utm_content=about_test_era 302
 /li/perfil/ /test-era/?utm_source=linkedin&utm_medium=organic&utm_campaign=perfil_gonzalo&utm_content=about_test_era 302
+/li/perfil-en /en/test-era/?utm_source=linkedin&utm_medium=organic&utm_campaign=perfil_gonzalo&utm_content=about_test_era_en 302
+/li/perfil-en/ /en/test-era/?utm_source=linkedin&utm_medium=organic&utm_campaign=perfil_gonzalo&utm_content=about_test_era_en 302
