@@ -21,3 +21,6 @@
 /agenda/:red/ https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic 302
 /agenda/:red/:lugar https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic&metadata[utm_campaign]=:lugar 302
 /agenda/:red/:lugar/:pieza https://cal.com/3g-intelligence/30min?metadata[utm_source]=:red&metadata[utm_medium]=organic&metadata[utm_campaign]=:lugar&metadata[utm_content]=:pieza 302
+# Enlace corto del «Acerca de» de LinkedIn (2026-12-23): lleva al Test ERA con sus UTM.
+/li/perfil /test-era/?utm_source=linkedin&utm_medium=organic&utm_campaign=perfil_gonzalo&utm_content=about_test_era 302
+/li/perfil/ /test-era/?utm_source=linkedin&utm_medium=organic&utm_campaign=perfil_gonzalo&utm_content=about_test_era 302
