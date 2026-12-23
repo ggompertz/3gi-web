@@ -9,7 +9,7 @@ export const PERMITIDOS_DIAGNOSTICO = [
   { pagina: "casos/index.html", texto: "La empresa sabía que había ineficiencias pero no tenía claridad sobre", motivo: "cita textual de un cliente o descripción de un caso real; no nombra un servicio" },
   { pagina: "casos/index.html", texto: "Lo que cambió todo fue una revisión interna. Alguien encontró", motivo: "cita textual de un cliente o descripción de un caso real; no nombra un servicio" },
   { pagina: "casos/index.html", texto: "Sobre la inversión total en diagnóstico e implementación", motivo: "cita textual de un cliente o descripción de un caso real; no nombra un servicio" },
-  { pagina: "contenido/index.html", texto: "35 min → 3 min por presupuesto, USD 250.000 recuperados en cobros", motivo: "título de una pieza editorial publicada en redes (uso genérico)" },
+  { pagina: "contenido/index.html", texto: "35 min → 3 min por presupuesto, USD 250.000 identificados en cobros", motivo: "título de una pieza editorial publicada en redes (uso genérico)" },
   { pagina: "contenido/index.html", texto: "4 de cada 5 proyectos de IA fracasan, y casi nunca es por la", motivo: "título de una pieza editorial publicada en redes (uso genérico)" },
   { pagina: "contenido/index.html", texto: "Dos empresas, el mismo diagnóstico pendiente: no sabían cuál era su", motivo: "título de una pieza editorial publicada en redes (uso genérico)" },
   { pagina: "contenido/index.html", texto: "El diagnóstico no basta: hay que acompañar la ejecución", motivo: "título de una pieza editorial publicada en redes (uso genérico)" },

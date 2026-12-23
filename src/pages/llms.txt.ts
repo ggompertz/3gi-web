@@ -20,7 +20,7 @@ export function GET() {
 
 ## Casos y resultados
 
-- [Casos](https://3gi.cl/casos): Casos documentados, incluyendo inspecciones y certificaciones (USD 250.000 en servicios entregados sin cobrar recuperados; 263 % de retorno sobre la inversión a 12 meses), logística de perecederos y exportación agrícola.
+- [Casos](https://3gi.cl/casos): Casos documentados, incluyendo inspecciones y certificaciones (USD 250.000 identificados en servicios entregados sin cobrar; 263 % de retorno proyectado sobre la inversión a 12 meses), logística de perecederos y exportación agrícola.
 
 ## Sobre 3GI
 
